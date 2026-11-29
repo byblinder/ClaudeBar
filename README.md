@@ -3,15 +3,14 @@
 Status line para [Claude Code](https://claude.com/claude-code) que muestra el uso de tu suscripción sin salir de la terminal.
 
 ```
-Sonnet 5.5 | ctx 6% | 5h ░░░░░░░░░░ 1% ↻ 2h 10m (22:07) | 7d ██░░░░░░░░ 15% ↻ 2d 22h (Tue 01 18:47) | $0.14
+Sonnet 5.5 | ctx 6% | 5h 1% ░░░░░░░░░░ ↻ 2h 10m | 7d 15% ██░░░░░░░░ ↻ 2d 22h
 ```
 
 | Campo | Qué es |
 |---|---|
 | `ctx` | % de la ventana de contexto usada |
-| `5h` | Uso de la ventana de 5 horas, tiempo hasta el reinicio y hora exacta |
-| `7d` | Uso semanal, tiempo hasta el reinicio y fecha/hora exacta |
-| `$` | Coste equivalente en API de la sesión (con suscripción no lo pagas) |
+| `5h` | Uso de la ventana de 5 horas, tiempo hasta el reinicio |
+| `7d` | Uso semanal, tiempo hasta el reinicio |
 
 Barras en verde, amarillo desde 75% y rojo desde 90%.
 
