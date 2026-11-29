@@ -1,5 +1,5 @@
 #!/bin/bash
-# claude-usage-bar: Claude Code status line with subscription usage (5h + weekly) and reset times
+# ClaudeBar: Claude Code status line with subscription usage (5h + weekly) and reset times
 input=$(cat)
 
 j() { echo "$input" | jq -r "$1 // empty"; }
