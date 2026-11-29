@@ -1,4 +1,4 @@
-# claude-usage-bar
+# ClaudeBar
 
 Status line para [Claude Code](https://claude.com/claude-code) que muestra el uso de tu suscripción sin salir de la terminal.
 
@@ -20,13 +20,13 @@ Barras en verde, amarillo desde 75% y rojo desde 90%.
 Requiere `jq` y `bash`.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/byblinder/claude-usage-bar/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/byblinder/ClaudeBar/main/install.sh | bash
 ```
 
 O clonando:
 
 ```bash
-git clone https://github.com/byblinder/claude-usage-bar && bash claude-usage-bar/install.sh
+git clone https://github.com/byblinder/ClaudeBar && bash ClaudeBar/install.sh
 ```
 
 Copia el script a `~/.claude/claude-usage-bar.sh` y fija `statusLine` en `~/.claude/settings.json` (guarda backup en `settings.json.bak`). Reinicia Claude Code.

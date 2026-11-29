@@ -1,8 +1,8 @@
 #!/bin/bash
-# Installs claude-usage-bar as the Claude Code status line.
+# Installs ClaudeBar as the Claude Code status line.
 set -euo pipefail
 
-REPO_RAW="https://raw.githubusercontent.com/byblinder/claude-usage-bar/main"
+REPO_RAW="https://raw.githubusercontent.com/byblinder/ClaudeBar/main"
 DEST="$HOME/.claude/claude-usage-bar.sh"
 SETTINGS="$HOME/.claude/settings.json"
 
