@@ -29,7 +29,7 @@ O clonando:
 git clone https://github.com/byblinder/ClaudeBar && bash ClaudeBar/install.sh
 ```
 
-Copia el script a `~/.claude/claude-usage-bar.sh` y fija `statusLine` en `~/.claude/settings.json` (guarda backup en `settings.json.bak`). Reinicia Claude Code.
+Copia el script a `~/.claude/claudebar.sh` y fija `statusLine` en `~/.claude/settings.json` (guarda backup en `settings.json.bak`). Reinicia Claude Code.
 
 ## Notas
 

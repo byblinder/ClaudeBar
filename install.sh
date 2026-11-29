@@ -3,7 +3,7 @@
 set -euo pipefail
 
 REPO_RAW="https://raw.githubusercontent.com/byblinder/ClaudeBar/main"
-DEST="$HOME/.claude/claude-usage-bar.sh"
+DEST="$HOME/.claude/claudebar.sh"
 SETTINGS="$HOME/.claude/settings.json"
 
 command -v jq >/dev/null || { echo "Error: jq is required (brew install jq / apt install jq)" >&2; exit 1; }
@@ -20,7 +20,7 @@ chmod +x "$DEST"
 [ -f "$SETTINGS" ] || echo '{}' > "$SETTINGS"
 cp "$SETTINGS" "$SETTINGS.bak"
 tmp=$(mktemp)
-jq '.statusLine = {"type": "command", "command": "bash ~/.claude/claude-usage-bar.sh"}' "$SETTINGS" > "$tmp"
+jq '.statusLine = {"type": "command", "command": "bash ~/.claude/claudebar.sh"}' "$SETTINGS" > "$tmp"
 mv "$tmp" "$SETTINGS"
 
 echo "Installed: $DEST"
