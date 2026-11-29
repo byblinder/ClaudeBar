@@ -6,7 +6,6 @@ j() { echo "$input" | jq -r "$1 // empty"; }
 
 model=$(j '.model.display_name')
 ctx=$(j '.context_window.used_percentage')
-cost=$(j '.cost.total_cost_usd')
 now=$(date +%s)
 
 # ANSI color by usage level
@@ -38,27 +37,48 @@ until_str() {
   else printf '%dm' "$m"; fi
 }
 
-# window <label> <rate_limits key> <date format for reset time>
+# window <label> <rate_limits key>
 window() {
-  local label=$1 key=$2 fmt=$3 pct at out
+  local label=$1 key=$2 pct at out
   pct=$(j ".rate_limits.$key.used_percentage")
   at=$(j ".rate_limits.$key.resets_at")
   [ -z "$pct" ] && return
   pct=$(printf '%.0f' "$pct")
-  out="$label $(color "$pct")$(bar "$pct") ${pct}%${reset_c}"
-  [ -n "$at" ] && out+=" ${dim}↻ $(until_str "$at") ($(fmt_time "$at" "$fmt"))${reset_c}"
+  out="$label $(color "$pct")${pct}% $(bar "$pct")${reset_c}"
+  [ -n "$at" ] && out+=" ${dim}↻ $(until_str "$at")${reset_c}"
   printf '%s' "$out"
 }
 
-# Epoch -> formatted local time (BSD/macOS date, then GNU date)
-fmt_time() { date -r "$1" +"$2" 2>/dev/null || date -d "@$1" +"$2"; }
+# Terminal width: status line has no tty, so find the nearest ancestor that has one
+term_cols() {
+  local pid=$PPID t cols
+  while [ -n "$pid" ] && [ "$pid" -gt 1 ]; do
+    t=$(ps -o tty= -p "$pid" 2>/dev/null | tr -d ' ')
+    if [ -n "$t" ] && [ "$t" != "??" ]; then
+      cols=$(stty -f "/dev/$t" size 2>/dev/null || stty -F "/dev/$t" size 2>/dev/null)
+      cols=${cols#* }
+      [ -n "$cols" ] && { echo "$cols"; return; }
+    fi
+    pid=$(ps -o ppid= -p "$pid" 2>/dev/null | tr -d ' ')
+  done
+}
 
-parts=("${model:-Claude}")
-[ -n "$ctx" ] && parts+=("ctx $(printf '%.0f' "$ctx")%")
-s=$(window "5h" five_hour "%H:%M"); [ -n "$s" ] && parts+=("$s")
-w=$(window "7d" seven_day "%a %d %H:%M"); [ -n "$w" ] && parts+=("$w")
-[ -n "$cost" ] && parts+=("$(printf '$%.2f' "$cost")")
+left="${model:-Claude}"
+[ -n "$ctx" ] && left+=" | ctx $(printf '%.0f' "$ctx")%"
 
-out=""
-for p in "${parts[@]}"; do out+="${out:+ | }$p"; done
-printf '%s' "$out"
+usage=""
+s=$(window "5h" five_hour); [ -n "$s" ] && usage+="$s"
+w=$(window "7d" seven_day); [ -n "$w" ] && usage+="${usage:+ | }$w"
+
+# Visible length: strip ANSI codes, count UTF-8 chars
+vlen() { local v; v=$(printf '%s' "$1" | sed $'s/\033\[[0-9;]*m//g'); printf '%s' "${#v}"; }
+
+margin=4  # Claude Code pads the status line; keep text from wrapping
+cols=$(term_cols)
+if [ -n "$usage" ] && [ -n "$cols" ]; then
+  pad=$(( cols - margin - $(LC_ALL=en_US.UTF-8 vlen "$left") - $(LC_ALL=en_US.UTF-8 vlen "$usage") ))
+  [ "$pad" -lt 3 ] && pad=3
+  printf '%s%*s%s' "$left" "$pad" "" "$usage"
+else
+  printf '%s' "$left${usage:+ | $usage}"
+fi
