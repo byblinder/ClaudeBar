@@ -3,7 +3,7 @@
 Status line para [Claude Code](https://claude.com/claude-code) que muestra el uso de tu suscripción sin salir de la terminal.
 
 ```
-Sonnet 5.5 | ctx 6% | 5h 1% ░░░░░░░░░░ ↻ 2h 10m | 7d 15% ██░░░░░░░░ ↻ 2d 22h
+Sonnet 5.5 | ctx 6% | 1% ░░░░░░░░░░ ↻ 2h 10m | 15% ██░░░░░░░░ ↻ 2d 22h
 ```
 
 | Campo | Qué es |

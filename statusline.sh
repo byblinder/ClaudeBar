@@ -37,14 +37,14 @@ until_str() {
   else printf '%dm' "$m"; fi
 }
 
-# window <label> <rate_limits key>
+# window <rate_limits key>
 window() {
-  local label=$1 key=$2 pct at out
+  local key=$1 pct at out
   pct=$(j ".rate_limits.$key.used_percentage")
   at=$(j ".rate_limits.$key.resets_at")
   [ -z "$pct" ] && return
   pct=$(printf '%.0f' "$pct")
-  out="$label $(color "$pct")${pct}% $(bar "$pct")${reset_c}"
+  out="$(color "$pct")${pct}% $(bar "$pct")${reset_c}"
   [ -n "$at" ] && out+=" ${dim}↻ $(until_str "$at")${reset_c}"
   printf '%s' "$out"
 }
@@ -67,8 +67,8 @@ left="${model:-Claude}"
 [ -n "$ctx" ] && left+=" | ctx $(printf '%.0f' "$ctx")%"
 
 usage=""
-s=$(window "5h" five_hour); [ -n "$s" ] && usage+="$s"
-w=$(window "7d" seven_day); [ -n "$w" ] && usage+="${usage:+ | }$w"
+s=$(window five_hour); [ -n "$s" ] && usage+="$s"
+w=$(window seven_day); [ -n "$w" ] && usage+="${usage:+ | }$w"
 
 # Visible length: strip ANSI codes, count UTF-8 chars
 vlen() { local v; v=$(printf '%s' "$1" | sed $'s/\033\[[0-9;]*m//g'); printf '%s' "${#v}"; }
