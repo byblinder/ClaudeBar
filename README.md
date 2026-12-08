@@ -1,41 +1,41 @@
 # ClaudeBar
 
-Status line para [Claude Code](https://claude.com/claude-code) que muestra el uso de tu suscripción sin salir de la terminal.
+A status line for [Claude Code](https://claude.com/claude-code) that shows your subscription usage without leaving the terminal.
 
 ```
 Sonnet 5.5 | ctx 6% | 1% ░░░░░░░░░░ ↻ 2h 10m | 15% ██░░░░░░░░ ↻ 2d 22h
 ```
 
-| Campo | Qué es |
+| Field | Meaning |
 |---|---|
-| `ctx` | % de la ventana de contexto usada |
-| `5h` | Uso de la ventana de 5 horas, tiempo hasta el reinicio |
-| `7d` | Uso semanal, tiempo hasta el reinicio |
+| `ctx` | % of the context window used |
+| First bar | Usage of the 5-hour window, time until reset |
+| Second bar | Weekly usage, time until reset |
 
-Barras en verde, amarillo desde 75% y rojo desde 90%.
+Bars are green, yellow from 75% and red from 90%.
 
-## Instalación
+## Installation
 
-Requiere `jq` y `bash`.
+Requires `jq` and `bash`.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/byblinder/ClaudeBar/main/install.sh | bash
 ```
 
-O clonando:
+Or by cloning:
 
 ```bash
 git clone https://github.com/byblinder/ClaudeBar && bash ClaudeBar/install.sh
 ```
 
-Copia el script a `~/.claude/claudebar.sh` y fija `statusLine` en `~/.claude/settings.json` (guarda backup en `settings.json.bak`). Reinicia Claude Code.
+This copies the script to `~/.claude/claudebar.sh` and sets `statusLine` in `~/.claude/settings.json` (a backup is saved as `settings.json.bak`). Restart Claude Code.
 
-## Notas
+## Notes
 
-- `5h` y `7d` solo aparecen con suscripción (Pro/Max) y tras la primera respuesta de la sesión. Con API key no hay límites que mostrar.
-- Solo usa los datos que Claude Code pasa al status line (`rate_limits`). Créditos extra o reinicios excepcionales no están disponibles ahí.
-- Funciona en macOS y Linux. En Windows, vía WSL o Git Bash.
+- Usage bars only appear with a subscription (Pro/Max) and after the first response of the session. With an API key there are no limits to show.
+- It only uses the data Claude Code passes to the status line (`rate_limits`). Extra credits or exceptional resets are not available there.
+- Works on macOS and Linux. On Windows, through WSL or Git Bash.
 
-## Licencia
+## License
 
 MIT

@@ -30,7 +30,7 @@ bar() {
 # "2h 10m" / "3d 4h" until reset
 until_str() {
   local s=$(( $1 - now ))
-  [ "$s" -le 0 ] && { printf 'ya'; return; }
+  [ "$s" -le 0 ] && { printf 'now'; return; }
   local d=$((s / 86400)) h=$(( (s % 86400) / 3600 )) m=$(( (s % 3600) / 60 ))
   if [ "$d" -gt 0 ]; then printf '%dd %dh' "$d" "$h"
   elif [ "$h" -gt 0 ]; then printf '%dh %dm' "$h" "$m"
